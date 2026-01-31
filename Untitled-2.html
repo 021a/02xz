@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02xz</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: monospace;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            width: 1px;
+            height: 1px;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin: 0 0 20px 0;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: white;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 1em;
+        }
+
+        .links a {
+            color: white;
+            text-decoration: none;
+            margin: 5px 0;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sterne / Pixelrauschen -->
+    <div class="stars" id="stars"></div>
+
+    <h1>02xz</h1>
+    <div class="links">
+        <a href="https://doxbin.net/user/02xz" target="_blank">Doxbin Profil</a>
+        <a href="https://swatwiki.org/user/02xz" target="_blank">Swatwiki Profil</a>
+        <a href="https://t.me/q02xz" target="_blank">Telegram</a>
+    </div>
+
+    <script>
+        // Sterne / Pixelrauschen generieren und bewegen
+        const starsContainer = document.getElementById('stars');
+        const starCount = 100;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.animation = `moveStar ${Math.random() * 5 + 5}s linear infinite`;
+            starsContainer.appendChild(star);
+        }
+
+        // CSS-Animation für die Bewegung der Sterne
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes moveStar {
+                0% {
+                    transform: translateY(0);
+                }
+                100% {
+                    transform: translateY(-100vh);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
